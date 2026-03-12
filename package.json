@@ -1,17 +1,34 @@
 {
   "name": "dotconvert",
   "displayName": "DotConvert",
-  "description": "Quick Base64 Encode/Decode and more conversions right inside VS Code",
-  "version": "1.0.0",
+  "description": "Quick data conversions right inside VS Code — Base64, XML, CSV, JSON and more",
+  "version": "1.1.0",
   "publisher": "FreeRave",
   "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kareem2099/dotconvert"
+  },
+  "bugs": {
+    "url": "https://github.com/kareem2099/dotconvert/issues"
+  },
+  "homepage": "https://github.com/kareem2099/dotconvert#readme",
   "engines": {
-    "vscode": "^1.110.0"
+    "vscode": "^1.85.0"
   },
   "categories": [
     "Other"
   ],
-  "keywords": ["base64", "encode", "decode", "convert", "dotconvert"],
+  "keywords": [
+    "base64",
+    "xml",
+    "csv",
+    "json",
+    "encode",
+    "decode",
+    "convert",
+    "dotconvert"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
@@ -23,19 +40,65 @@
       {
         "command": "dotconvert.base64Decode",
         "title": "DotConvert: Base64 Decode"
+      },
+      {
+        "command": "dotconvert.xmlToJson",
+        "title": "DotConvert: XML → JSON"
+      },
+      {
+        "command": "dotconvert.jsonToXml",
+        "title": "DotConvert: JSON → XML"
+      },
+      {
+        "command": "dotconvert.csvToJson",
+        "title": "DotConvert: CSV → JSON"
+      },
+      {
+        "command": "dotconvert.jsonToCsv",
+        "title": "DotConvert: JSON → CSV"
+      },
+      {
+        "command": "dotconvert.prettifyJson",
+        "title": "DotConvert: Prettify JSON"
       }
     ],
     "menus": {
       "editor/context": [
         {
           "submenu": "dotconvert.submenu",
-          "when": "editorHasSelection",
+          "when": "editorTextFocus",
           "group": "9_cutcopypaste@10"
         }
       ],
       "dotconvert.submenu": [
-        { "command": "dotconvert.base64Encode", "group": "1_base64@1" },
-        { "command": "dotconvert.base64Decode", "group": "1_base64@2" }
+        {
+          "command": "dotconvert.base64Encode",
+          "group": "1_base64@1"
+        },
+        {
+          "command": "dotconvert.base64Decode",
+          "group": "1_base64@2"
+        },
+        {
+          "command": "dotconvert.xmlToJson",
+          "group": "2_xml@1"
+        },
+        {
+          "command": "dotconvert.jsonToXml",
+          "group": "2_xml@2"
+        },
+        {
+          "command": "dotconvert.csvToJson",
+          "group": "3_csv@1"
+        },
+        {
+          "command": "dotconvert.jsonToCsv",
+          "group": "3_csv@2"
+        },
+        {
+          "command": "dotconvert.prettifyJson",
+          "group": "4_json@1"
+        }
       ]
     },
     "submenus": [
@@ -59,16 +122,19 @@
     "lint": "eslint src",
     "test": "vscode-test"
   },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.4"
+  },
   "devDependencies": {
-    "@types/vscode": "^1.110.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.56.1",
-    "eslint": "^9.39.3",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
     "npm-run-all": "^4.1.5",
     "typescript": "^5.9.3",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "typescript-eslint": "^8.56.1"
   }
 }

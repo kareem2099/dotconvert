@@ -46,7 +46,7 @@ No dependencies required for v1.0.0. Works out of the box.
 
 ## Known Issues
 
-None at the moment. Found a bug? [Open an issue](https://github.com/FreeRave/dotconvert/issues).
+None at the moment. Found a bug? [Open an issue](https://github.com/kareem2099/dotconvert/issues).
 
 ---
 

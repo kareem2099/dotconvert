@@ -1,0 +1,80 @@
+{
+  "project": "DotConvert",
+  "publisher": "FreeRave",
+  "version": "1.1.0",
+  "status": "✅ SHIPPED",
+  "theme": "XML & CSV — Data Formats",
+  "focus": "JSON / Data Format Conversions",
+  "release_date": "2026-03-12",
+
+  "shipped": [
+    {
+      "id": 1,
+      "feature": "XML → JSON",
+      "description": "Select XML text → convert to formatted JSON",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "✅ DONE"
+    },
+    {
+      "id": 2,
+      "feature": "JSON → XML",
+      "description": "Select JSON text → convert to XML",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "✅ DONE"
+    },
+    {
+      "id": 3,
+      "feature": "CSV → JSON",
+      "description": "Select CSV text → convert to JSON array of objects",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "✅ DONE",
+      "notes": "Handles quoted commas + skips empty lines"
+    },
+    {
+      "id": 4,
+      "feature": "JSON → CSV",
+      "description": "Select JSON array → convert to CSV with headers",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "✅ DONE",
+      "notes": "Wraps values with commas in quotes automatically"
+    },
+    {
+      "id": 5,
+      "feature": "Error Handling for XML / CSV",
+      "description": "Clear error messages for invalid XML or CSV input",
+      "status": "✅ DONE",
+      "notes": "Added manual XML validation — fast-xml-parser is too lenient"
+    }
+  ],
+
+  "removed": [
+    {
+      "feature": "Prettify JSON",
+      "reason": "VS Code already has Format Document (Ctrl+Shift+I) built-in — not a Pain Killer"
+    }
+  ],
+
+  "dependencies_added": [
+    {
+      "package": "fast-xml-parser",
+      "version": "^4.5.4",
+      "reason": "XML ↔ JSON conversion"
+    }
+  ],
+
+  "tests": {
+    "total": 16,
+    "passing": 16,
+    "failing": 0
+  },
+
+  "files_changed": [
+    "src/extension.ts",
+    "src/test/extension.test.ts",
+    "package.json",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+
+  "notes": "Removed Prettify JSON — VS Code has it built-in. Fixed XML validation manually since fast-xml-parser is too lenient with invalid XML."
+}

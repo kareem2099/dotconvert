@@ -1,0 +1,65 @@
+{
+  "project": "DotConvert",
+  "publisher": "FreeRave",
+  "version": "1.2.0",
+  "status": "🔜 NEXT",
+  "theme": "JSON Power Tools",
+  "focus": "JSON / Data Format Conversions",
+  "target_release": "TBD",
+
+  "todo": [
+    {
+      "id": 1,
+      "feature": "Minify JSON",
+      "description": "Select pretty JSON → convert to single-line minified JSON",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "🔲 TODO",
+      "priority": "HIGH",
+      "notes": "Use JSON.parse + JSON.stringify — zero dependencies needed"
+    },
+    {
+      "id": 2,
+      "feature": "Sort JSON Keys (A→Z)",
+      "description": "Select JSON → return same JSON with keys sorted alphabetically",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "🔲 TODO",
+      "priority": "HIGH",
+      "notes": "Recursive sort for nested objects too"
+    },
+    {
+      "id": 3,
+      "feature": "Validate JSON",
+      "description": "Select text → show if it is valid JSON or not with clear message",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "🔲 TODO",
+      "priority": "HIGH",
+      "notes": "Does NOT replace the selection — just shows info notification"
+    },
+    {
+      "id": 4,
+      "feature": "Escape JSON String",
+      "description": "Select raw string → escape it for use inside a JSON value",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "🔲 TODO",
+      "priority": "MEDIUM",
+      "notes": "Escapes quotes, backslashes, newlines etc."
+    }
+  ],
+
+  "files_to_change": [
+    "src/extension.ts",
+    "package.json",
+    "src/test/extension.test.ts",
+    "CHANGELOG.md"
+  ],
+
+  "new_dependencies": [],
+
+  "rules_reminder": [
+    "🚫 Don't add features outside JSON/Data category",
+    "✅ Max 4 features only",
+    "✅ Zero new dependencies — all native JS",
+    "✅ Right-click + Command Palette for every command",
+    "✅ Update release(v1.2.0).json after shipping"
+  ]
+}

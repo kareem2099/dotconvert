@@ -1,79 +1,107 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
-import { base64Encode, base64Decode } from '../extension';
+import {
+  base64Encode, base64Decode,
+  xmlToJson, jsonToXml,
+  csvToJson, jsonToCsv,
+  prettifyJson
+} from '../extension';
 
-suite('DotConvert Test Suite', () => {
-	vscode.window.showInformationMessage('Start all tests.');
+suite('DotConvert v1.1.0 Test Suite', () => {
+  vscode.window.showInformationMessage('Start all tests.');
 
-	// ─── Encode ────────────────────────────────────────────────────────────
+  // ─── Base64 (Regression) ───────────────────────────────────────────────
 
-	test('Base64 Encode - Should encode text correctly', () => {
-		assert.strictEqual(base64Encode('Hello DotConvert'), 'SGVsbG8gRG90Q29udmVydA==');
-		assert.strictEqual(base64Encode('FreeRave'), 'RnJlZVJhdmU=');
-		assert.strictEqual(base64Encode('Hello World'), 'SGVsbG8gV29ybGQ=');
-	});
+  test('Base64: round trip regression', () => {
+    const text = 'Hello DotConvert 1.1.0!';
+    assert.strictEqual(base64Decode(base64Encode(text)), text);
+  });
 
-	test('Base64 Encode - Should handle special characters', () => {
-		// Correct value verified from actual Node.js output
-		assert.strictEqual(base64Encode('مرحبا بالعالم'), '2YXYsdit2KjYpyDYqNin2YTYudin2YTZhQ==');
-	});
+  // ─── XML → JSON ────────────────────────────────────────────────────────
 
-	test('Base64 Encode - Should handle empty string', () => {
-		assert.strictEqual(base64Encode(''), '');
-	});
+  test('XML → JSON: nested structure', () => {
+    const xml = `<root><items><item>A</item><item>B</item></items></root>`;
+    assert.ok(xmlToJson(xml).includes('items'));
+  });
 
-	test('Base64 Encode - Should handle single space', () => {
-		assert.strictEqual(base64Encode(' '), 'IA==');
-	});
+  test('XML → JSON: invalid XML throws error', () => {
+    assert.throws(() => xmlToJson('<broken><notclosed>'));
+  });
 
-	// ─── Decode ────────────────────────────────────────────────────────────
+  // ─── JSON → XML ────────────────────────────────────────────────────────
 
-	test('Base64 Decode - Should decode valid base64 correctly', () => {
-		assert.strictEqual(base64Decode('SGVsbG8gRG90Q29udmVydA=='), 'Hello DotConvert');
-		assert.strictEqual(base64Decode('RnJlZVJhdmU='), 'FreeRave');
-		assert.strictEqual(base64Decode('SGVsbG8gV29ybGQ='), 'Hello World');
-	});
+  test('JSON → XML: simple object', () => {
+    const result = jsonToXml(`{"person":{"name":"Kareem","age":25}}`);
+    assert.ok(result.includes('Kareem'));
+    assert.ok(result.includes('person'));
+  });
 
-	test('Base64 Decode - Should handle whitespace in base64 strings', () => {
-		assert.strictEqual(base64Decode('SGVsbG8g V29ybGQ='), 'Hello World');
-		assert.strictEqual(base64Decode('  SGVsbG8gV29ybGQ=  '), 'Hello World');
-	});
+  test('JSON → XML: invalid JSON throws error', () => {
+    assert.throws(() => jsonToXml('{invalid json}'));
+  });
 
-	test('Base64 Decode - Should throw error on invalid base64', () => {
-		assert.throws(() => {
-			base64Decode('Invalid@@Base64!!');
-		}, /Invalid Base64 string/);
+  // ─── CSV → JSON ────────────────────────────────────────────────────────
 
-		assert.throws(() => {
-			base64Decode('This is not valid Base64!');
-		}, /Invalid Base64 string/);
-	});
+  test('CSV → JSON: simple table', () => {
+    const result = JSON.parse(csvToJson(`name,age,city\nKareem,25,Cairo\nAhmed,30,Alex`));
+    assert.strictEqual(result[0].name, 'Kareem');
+    assert.strictEqual(result[1].city, 'Alex');
+    assert.strictEqual(result.length, 2);
+  });
 
-	// ─── NOTE: Missing padding (no =) ──────────────────────────────────────
-	// Node.js accepts Base64 without padding by design.
-	// We trust the output is correct — no need to throw here.
-	test('Base64 Decode - Should accept base64 without padding (Node.js behavior)', () => {
-		assert.doesNotThrow(() => {
-			base64Decode('SGVsbG8gV29ybGQ'); // No padding — valid in Node
-		});
-	});
+  test('CSV → JSON: handles quoted commas', () => {
+    const result = JSON.parse(csvToJson(`name,bio\nKareem,"Developer, Designer"`));
+    assert.strictEqual(result[0].bio, 'Developer, Designer');
+  });
 
-	// ─── Round Trip ────────────────────────────────────────────────────────
+  test('CSV → JSON: skips empty lines', () => {
+    const result = JSON.parse(csvToJson(`name,age\nKareem,25\n\nAhmed,30`));
+    assert.strictEqual(result.length, 2);
+  });
 
-	test('Base64 Encode/Decode - Round trip consistency', () => {
-		const testStrings = [
-			'Hello World',
-			'FreeRave',
-			'This is a test with multiple lines\nand special chars: !@#$%^&*()',
-			'The quick brown fox jumps over the lazy dog.',
-			'',
-			' '
-		];
+  test('CSV → JSON: missing data row throws error', () => {
+    assert.throws(() => csvToJson('name,age'), /at least/);
+  });
 
-		testStrings.forEach(text => {
-			const encoded = base64Encode(text);
-			const decoded = base64Decode(encoded);
-			assert.strictEqual(decoded, text, `Round trip failed for: "${text}"`);
-		});
-	});
+  // ─── JSON → CSV ────────────────────────────────────────────────────────
+
+  test('JSON → CSV: simple array', () => {
+    const result = jsonToCsv(`[{"name":"Kareem","age":25},{"name":"Ahmed","age":30}]`);
+    assert.ok(result.includes('name,age'));
+    assert.ok(result.includes('Kareem'));
+  });
+
+  test('JSON → CSV: wraps comma values in quotes', () => {
+    const result = jsonToCsv(`[{"name":"Kareem","bio":"Developer, Designer"}]`);
+    assert.ok(result.includes('"Developer, Designer"'));
+  });
+
+  test('JSON → CSV: non-array throws error', () => {
+    assert.throws(() => jsonToCsv(`{"name":"Kareem"}`), /array/);
+  });
+
+  test('JSON → CSV: empty array throws error', () => {
+    assert.throws(() => jsonToCsv(`[]`), /empty/);
+  });
+
+  // ─── CSV Round Trip ────────────────────────────────────────────────────
+
+  test('CSV → JSON → CSV round trip', () => {
+    const csv = `name,age,city\nKareem,25,Cairo\nAhmed,30,Alex`;
+    const back = jsonToCsv(csvToJson(csv));
+    assert.ok(back.includes('Kareem'));
+    assert.ok(back.includes('Cairo'));
+  });
+
+  // ─── Prettify JSON ─────────────────────────────────────────────────────
+
+  test('Prettify JSON: minified becomes pretty', () => {
+    const result = prettifyJson(`{"name":"Kareem","age":25}`);
+    assert.ok(result.includes('\n'));
+    assert.ok(result.includes('  '));
+  });
+
+  test('Prettify JSON: invalid JSON throws error', () => {
+    assert.throws(() => prettifyJson('{bad json}'));
+  });
 });

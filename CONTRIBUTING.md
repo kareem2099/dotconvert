@@ -9,7 +9,7 @@ First off, thanks for taking the time to contribute! 🎉
 ### 1. Fork & Clone
 
 ```bash
-git clone https://github.com/FreeRave/dotconvert.git
+git clone https://github.com/kareem2099/dotconvert.git
 cd dotconvert
 npm install
 ```
