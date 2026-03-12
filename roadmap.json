@@ -1,0 +1,100 @@
+{
+  "project": "DotConvert",
+  "publisher": "FreeRave",
+  "last_updated": "2026-03-12",
+
+  "versioning_strategy": {
+    "note": "Each major version (1.x, 2.x, 3.x) focuses on ONE category only. Keep it small, focused, and shippable.",
+    "1.x": "JSON / Data Format Conversions",
+    "2.x": "Code / Language Type Generation (JSON to Types)",
+    "3.x": "CSS / Styling Conversions",
+    "4.x": "Encoding / Decoding (Base64, JWT, Timestamp...)"
+  },
+
+  "releases": {
+    "1.0.0": {
+      "status": "✅ DONE",
+      "theme": "Base64 - First Blood",
+      "focus": "JSON / Data",
+      "shipped": [
+        "✅ Base64 Encode (Right-click + Command Palette)",
+        "✅ Base64 Decode (Right-click + Command Palette)",
+        "✅ Error handling for invalid Base64 strings",
+        "✅ Success/Error notifications",
+        "✅ DotConvert submenu in right-click context menu",
+        "✅ Icon + Publisher metadata"
+      ]
+    },
+
+    "1.1.0": {
+      "status": "🔜 NEXT",
+      "theme": "XML & CSV — Data Formats",
+      "focus": "JSON / Data",
+      "planned": [
+        "🔲 XML → JSON",
+        "🔲 JSON → XML",
+        "🔲 CSV → JSON",
+        "🔲 JSON → CSV",
+        "🔲 Handle invalid XML/CSV with clear error messages",
+        "🔲 Format/Prettify JSON (bonus — tiny but useful)"
+      ]
+    },
+
+    "1.2.0": {
+      "status": "💡 IDEA",
+      "theme": "JSON Power Tools",
+      "focus": "JSON / Data",
+      "planned": [
+        "🔲 Minify JSON",
+        "🔲 Prettify / Format JSON",
+        "🔲 Sort JSON keys (A→Z)",
+        "🔲 Validate JSON and highlight errors"
+      ]
+    },
+
+    "2.0.0": {
+      "status": "🗺️ FUTURE",
+      "theme": "JSON → Language Types",
+      "focus": "Code / Type Generation",
+      "planned": [
+        "🔲 JSON → TypeScript Interface",
+        "🔲 JSON → Python Dataclass",
+        "🔲 JSON → Go Struct",
+        "🔲 JSON → Dart/Flutter Model",
+        "🔲 Pick target language via quick-pick dropdown"
+      ]
+    },
+
+    "3.0.0": {
+      "status": "🗺️ FUTURE",
+      "theme": "CSS / Styling",
+      "focus": "CSS / Styling Conversions",
+      "planned": [
+        "🔲 CSS → Tailwind Classes",
+        "🔲 Tailwind Classes → CSS",
+        "🔲 SCSS → CSS"
+      ]
+    },
+
+    "4.0.0": {
+      "status": "🗺️ FUTURE",
+      "theme": "Encoding & Decoding",
+      "focus": "Encode / Decode / Secrets",
+      "planned": [
+        "🔲 JWT → Decoded Payload",
+        "🔲 Unix Timestamp → Human Readable Date",
+        "🔲 Human Date → Unix Timestamp",
+        "🔲 URL Encode / Decode",
+        "🔲 HTML Entities Encode / Decode"
+      ]
+    }
+  },
+
+  "rules": [
+    "🚫 Never mix categories across major versions",
+    "✅ Ship small — max 4 features per minor release",
+    "✅ Every command must work via Right-click AND Command Palette",
+    "✅ Always handle errors gracefully with clear messages",
+    "✅ Update this file with every release"
+  ]
+}

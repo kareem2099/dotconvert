@@ -1,0 +1,59 @@
+{
+  "project": "DotConvert",
+  "publisher": "FreeRave",
+  "version": "1.0.0",
+  "status": "✅ SHIPPED",
+  "theme": "Base64 — First Blood",
+  "focus": "Encoding / Data",
+  "release_date": "2026-03-12",
+
+  "shipped": [
+    {
+      "id": 1,
+      "feature": "Base64 Encode",
+      "description": "Select any text → encode it to Base64",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "✅ DONE"
+    },
+    {
+      "id": 2,
+      "feature": "Base64 Decode",
+      "description": "Select Base64 string → decode it back to plain text",
+      "access": ["Right-click menu", "Command Palette"],
+      "status": "✅ DONE"
+    },
+    {
+      "id": 3,
+      "feature": "Error Handling",
+      "description": "Shows clear error message if selected text is not valid Base64",
+      "status": "✅ DONE"
+    },
+    {
+      "id": 4,
+      "feature": "Success Notifications",
+      "description": "Shows DotConvert ✓ notification after each successful conversion",
+      "status": "✅ DONE"
+    },
+    {
+      "id": 5,
+      "feature": "DotConvert Submenu",
+      "description": "Grouped submenu appears in right-click context menu only when text is selected",
+      "status": "✅ DONE"
+    },
+    {
+      "id": 6,
+      "feature": "Icon + Publisher Metadata",
+      "description": "Custom icon, publisher FreeRave, keywords, categories all set",
+      "status": "✅ DONE"
+    }
+  ],
+
+  "files_changed": [
+    "src/extension.ts",
+    "package.json",
+    "images/icon.png",
+    "README.md"
+  ],
+
+  "notes": "First release. Focused and small on purpose. One category, one job, done right."
+}
